@@ -1,0 +1,78 @@
+﻿{
+    "project": "Tangent",
+    "phase": "beta",
+    "version": "1.0.2",
+    "output": "bin",
+    "build": [
+        {
+            "builder": "gcc-g++",
+            "data": {
+                "compiler": "g++",
+                "source_files": "(main\\.cpp)|(tgapi\\.cpp)",
+                "include_dirs": "[iI]ncludes?",
+                "link_dirs": "[lL]ibs?",
+                "output": "tg.exe",
+                "libraries": [],
+                "standard": "c++17",
+                "defines": [],
+                "flags": [],
+                "decode": {
+                    "input": "UTF-8",
+                    "output": "UTF-8"
+                }
+            }
+        },
+        {
+            "builder": "gcc-g++",
+            "data": {
+                "compiler": "g++",
+                "source_files": "(g.*\\.cpp)|(tgapi\\.cpp)",
+                "include_dirs": "[iI]ncludes?",
+                "link_dirs": "[lL]ibs?",
+                "libraries": [],
+                "output": "builders\\gcc-g++.dll",
+                "standard": "c++17",
+                "defines": [],
+                "flags": ["--shared"],
+                "decode": {
+                    "input": "UTF-8",
+                    "output": "UTF-8"
+                }
+            }
+        }, {
+            "builder": "gcc-g++",
+            "data": {
+                "compiler": "g++",
+                "source_files": "(copy\\.cpp)|(tgapi\\.cpp)",
+                "include_dirs": "[iI]ncludes?",
+                "link_dirs": "[lL]ibs?",
+                "output": "builders\\copy.dll",
+                "libraries": [],
+                "standard": "c++17",
+                "defines": [],
+                "flags": ["--shared"],
+                "decode": {
+                    "input": "UTF-8",
+                    "output": "UTF-8"
+                }
+            }
+        }, {
+            "builder": "gcc-g++",
+            "data": {
+                "compiler": "g++",
+                "source_files": "(tgapi\\.cpp)|(msvc\\.cpp)",
+                "include_dirs": "[iI]ncludes?",
+                "link_dirs": "[lL]ibs?",
+                "output": "builders\\msvc.dll",
+                "libraries": [],
+                "standard": "c++17",
+                "defines": [],
+                "flags": ["--shared"],
+                "decode": {
+                    "input": "UTF-8",
+                    "output": "UTF-8"
+                }
+            }
+        }
+    ]
+}
